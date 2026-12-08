@@ -23,8 +23,10 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(
       fetch(req)
         .then((r) => {
-          const copy = r.clone();
-          caches.open(CACHE).then((c) => c.put("./", copy));
+          if (r.ok) {
+            const copy = r.clone(); // never keep an error page as the offline copy
+            caches.open(CACHE).then((c) => c.put("./", copy));
+          }
           return r;
         })
         .catch(() => caches.match("./")),
