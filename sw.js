@@ -21,7 +21,7 @@ self.addEventListener("fetch", (e) => {
   if (req.mode === "navigate") {
     // The sign-in return carries ?code=…: never answer that from the saved copy's address.
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" }) // ask GitHub every time, so a new upload shows on the next open
         .then((r) => {
           if (r.ok) {
             const copy = r.clone(); // never keep an error page as the offline copy
