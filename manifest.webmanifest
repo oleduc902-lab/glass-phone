@@ -1,0 +1,7 @@
+{
+  "name": "Glass Widgets",
+  "short_name": "Glass",
+  "start_url": "./",
+  "display": "standalone",
+  "icons": [{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}
